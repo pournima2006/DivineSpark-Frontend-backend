@@ -1,0 +1,494 @@
+/* Background Image Container */
+.meshContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background: url('../assets/home_bg.jpg') no-repeat center center;
+    background-size: cover;
+    opacity: 0.3;
+    /* Make background subtle */
+    /* Optional: Overlay if text contrast is needed, but user asked for transparent bg */
+    overflow: hidden;
+}
+
+/* Mask for text reveal */
+.mask {
+    overflow: hidden;
+    display: block;
+    padding: 0.2em;
+    margin: -0.2em;
+    margin-bottom: 0.1em;
+}
+
+.maskedText {
+    display: inline-block;
+    will-change: transform;
+}
+
+
+.hero {
+    height: auto;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(var(--header-height) + 20px);
+    /* Header clearance only - Adjusted for dynamic header */
+    padding-bottom: var(--space-12);
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(13, 31, 26, 0.3), rgba(13, 31, 26, 0));
+    z-index: 1;
+    pointer-events: none;
+}
+
+.heroWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4vw;
+    /* Responsive gap */
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    /* Prevent vertical overflow */
+}
+
+.heroContent {
+    flex: 1;
+    max-width: 50%;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Center align items */
+    text-align: center;
+    /* Center align text */
+    min-width: 0;
+    padding-left: 2%;
+    /* Slight optical center offset */
+}
+
+.heroTitle {
+    font-size: clamp(3rem, 5vw, 4.75rem);
+    margin-bottom: var(--space-6);
+    color: var(--color-text-primary);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+.heroTitle em {
+    font-family: serif;
+    /* fallback to ensure distinct italic style */
+    font-style: italic;
+    font-weight: 400;
+    display: block;
+    margin: 0.15em 0;
+    color: #1a2e29;
+}
+
+.heroSubtitle {
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    color: #4a554a;
+    /* Dark mossy grey/green */
+    font-weight: 500;
+    margin-bottom: var(--space-8);
+    max-width: 450px;
+    /* Narrower line length */
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.heroActions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    justify-content: center;
+    /* Center buttons */
+}
+
+.heroImageWrapper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    height: 100%;
+    max-width: 55%;
+}
+
+.heroImage {
+    display: block;
+    height: 85vh;
+    /* Tall and immersive */
+    width: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    /* Fill the area nicely */
+    border-radius: 120px 0 0 120px;
+    /* Large rounded left edge to match screenshot */
+    box-shadow: -20px 20px 60px rgba(0, 0, 0, 0.1);
+    margin-left: auto;
+}
+
+/* Stats Section */
+.impactSection {
+    background-color: #183A33;
+    width: 100%;
+    color: #fff;
+}
+
+.impactStatsContainer {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+}
+
+.statsSection {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+}
+
+.statsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-8);
+    align-items: center;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding-right: var(--space-4);
+}
+
+.statItem:last-child {
+    border-right: none;
+}
+
+.statNumber {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-2xl);
+    color: var(--color-accent);
+    line-height: 1;
+    margin-bottom: var(--space-2);
+}
+
+.statLabel {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--font-size-sm);
+}
+
+.statsCta {
+    grid-column: span 2;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--font-size-sm);
+    max-width: 350px;
+}
+
+.linkCta {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+    margin-top: var(--space-2);
+    display: inline-block;
+}
+
+/* Services */
+.servicesSection {
+    position: relative;
+    background: linear-gradient(180deg, rgba(242, 245, 241, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+    overflow: hidden;
+}
+
+/* Decorative background element */
+.servicesSection::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sectionHeader {
+    margin-bottom: var(--space-12);
+    align-items: flex-end;
+    position: relative;
+    z-index: 1;
+}
+
+.sectionDesc {
+    color: var(--color-text-body);
+    margin-top: var(--space-4);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 800px;
+}
+
+.servicesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    position: relative;
+    z-index: 1;
+}
+
+.serviceCard {
+    position: relative;
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    /* Clean white base */
+    border: 1px solid rgba(26, 60, 52, 0.06);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    transition: all 0.4s cubic-bezier(0.3, 0, 0.2, 1);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.serviceCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(26, 60, 52, 0.1);
+    border-color: rgba(212, 175, 55, 0.3);
+    /* Gold hint */
+}
+
+/* Top accent line on hover */
+.serviceCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.serviceCard:hover::before {
+    transform: scaleX(1);
+}
+
+.cardInner {
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(227, 233, 223, 0.2) 100%);
+}
+
+.iconBox {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--color-bg-dark);
+    /* Dark green background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-6);
+    color: var(--color-accent);
+    /* Gold Icon */
+    box-shadow: 0 8px 16px rgba(26, 60, 52, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.serviceCard:hover .iconBox {
+    transform: scale(1.05) rotate(3deg);
+}
+
+.serviceTitle {
+    font-family: var(--font-family-heading);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-3);
+    letter-spacing: -0.01em;
+}
+
+.serviceDesc {
+    color: var(--color-text-body);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: var(--space-8);
+    flex-grow: 1;
+    opacity: 0.9;
+}
+
+.cardFooter {
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.textLink {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--color-primary);
+    font-family: var(--font-family-heading);
+    font-style: italic;
+    font-size: 1rem;
+    padding: 0.2rem 0;
+    transition: color 0.2s;
+}
+
+.linkArrow {
+    margin-left: 0.5rem;
+    transition: transform 0.3s ease;
+    width: 18px;
+    height: 18px;
+}
+
+.serviceCard:hover .linkArrow {
+    transform: translateX(6px);
+}
+
+.serviceCard:hover .textLink {
+    color: var(--color-accent);
+}
+
+/* Subtle background accent in card */
+.cardAccent {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+    transition: transform 0.5s ease;
+}
+
+.serviceCard:hover .cardAccent {
+    transform: scale(1.2);
+}
+
+/* Team */
+.teamGrid {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    padding-bottom: var(--space-4);
+}
+
+.teamCard {
+    flex: 0 0 300px;
+    height: 400px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+}
+
+.teamCardLarge {
+    background-color: var(--color-bg-dark);
+    color: #fff;
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.teamImg {
+    flex: 0 0 300px;
+    height: 400px;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+}
+
+.overline {
+    text-transform: uppercase;
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+    display: block;
+    color: var(--color-text-body);
+}
+
+.teamCardLarge .overline {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 1024px) {
+    .hero {
+        height: auto;
+        /* Allow scroll on mobile */
+        min-height: 100vh;
+        padding-top: calc(var(--header-height-mobile) + 20px);
+    }
+
+    .heroWrapper {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: var(--space-8);
+    }
+
+    .heroContent {
+        max-width: 100%;
+        align-items: center;
+        text-align: center;
+        order: 2;
+        /* Image on top? Or text on top? Usually Image on top for visual apps, but Text for conversion. Let's keep Text top (default order). */
+        padding: 0 var(--space-4);
+    }
+
+    .heroActions {
+        justify-content: center;
+    }
+
+    .heroImageWrapper {
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+        justify-content: center;
+        margin-top: var(--space-4);
+        order: 1;
+        /* Image first on mobile? Or second? User didn't specify. Standard is Text first. */
+        order: 2;
+    }
+
+    .heroContent {
+        order: 1;
+    }
+
+    .heroImage {
+        max-height: 40vh;
+        /* Smaller on mobile */
+        border-radius: 40px 0 40px 0;
+    }
+
+    .servicesGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .statsCta {
+        grid-column: span 1;
+    }
+}

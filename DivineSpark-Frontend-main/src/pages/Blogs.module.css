@@ -1,0 +1,247 @@
+/* Main container wrapper */
+.pageWrapper {
+    width: 100%;
+    min-height: 100vh;
+    padding: 6rem 1.5rem;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Subtle Fixed Background */
+.pageWrapper::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Use a very subtle noise or gradient if image not available, keeping existing setup */
+    background: url('../assets/home_bg.jpg') no-repeat center center;
+    background-size: cover;
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    padding: 0;
+    background-color: transparent;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 5rem;
+    color: #1A3021;
+}
+
+.title {
+    font-family: var(--font-family-heading);
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: #1A3021;
+    /* Forest Green */
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-family: var(--font-family-body);
+    font-size: 1.25rem;
+    color: var(--color-text-body);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.blogList {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    /* Increased gap */
+}
+
+/* Elevated Card Look */
+.blogItem {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    padding: 0;
+    /* Edge to edge image */
+    border-radius: 40px;
+    /* rounded-[40px] */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    /* Ensure left alignment */
+}
+
+.heroImageContainer {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.heroImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.blogItem:hover .heroImage {
+    transform: scale(1.05);
+}
+
+.contentWrapper {
+    padding: 3rem;
+}
+
+.blogItem:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(26, 48, 33, 0.08);
+    /* slight green hint shadow */
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Removed the harsh gradient sidebar ::before */
+
+.blogTitle {
+    font-family: var(--font-family-heading);
+    font-size: 2.5rem;
+    /* text-4xl approx */
+    font-weight: 700;
+    color: #1A3021;
+    /* Forest Green */
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    line-height: 1.1;
+    transition: color 0.3s ease;
+}
+
+.blogTitle:hover {
+    color: #2c5530;
+    /* Slightly lighter on hover */
+}
+
+/* Gold Divider */
+.divider {
+    border: 0;
+    height: 1px;
+    background: #C5A059;
+    /* Muted Gold */
+    opacity: 0.3;
+    margin: 1.5rem 0;
+    width: 100px;
+    /* Small dash or full width? Prompt implied nice separator. Let's do small dash for elegance */
+}
+
+.meta {
+    display: flex;
+    gap: 1rem;
+    font-family: var(--font-family-body);
+    font-size: 0.75rem;
+    /* text-xs */
+    color: #C5A059;
+    /* Muted Gold */
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    /* tracking-widest */
+    margin-bottom: 2rem;
+    font-weight: 600;
+    align-items: center;
+}
+
+.separator {
+    opacity: 0.5;
+}
+
+.excerpt {
+    font-family: var(--font-family-body);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #4A5D55;
+    /* Body text color from vars */
+    margin-bottom: 2.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-weight: 400;
+    max-width: 90%;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.readMore {
+    font-family: var(--font-family-body);
+    font-size: 0.875rem;
+    /* text-sm */
+    font-weight: 600;
+    color: #1A3021;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    padding: 0.75rem 2rem;
+    /* px-8 py-2 equivalent approx */
+    border: 1px solid #1A3021;
+    border-radius: 9999px;
+    /* rounded-full */
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: transparent;
+}
+
+.readMore:hover {
+    background: #1A3021;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(26, 48, 33, 0.2);
+    transform: translateY(-1px);
+}
+
+.emptyState,
+.loadingState,
+.errorState {
+    text-align: center;
+    padding: 4rem 2rem;
+    font-family: 'Inter', sans-serif;
+    color: #666;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .pageWrapper {
+        padding: 4rem 1rem;
+    }
+
+    .title {
+        font-size: 2.75rem;
+    }
+
+    .blogTitle {
+        font-size: 1.75rem;
+    }
+
+    .blogItem {
+        padding: 0;
+        /* Reset wrapper padding if any, relying on contentWrapper */
+    }
+
+    .contentWrapper {
+        padding: 1.5rem;
+    }
+}

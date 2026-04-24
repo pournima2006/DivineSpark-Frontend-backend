@@ -1,0 +1,428 @@
+.pageWrapper {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: calc(var(--header-height) + var(--space-8));
+    /* Ensure content starts well below fixed header */
+    position: relative;
+    z-index: 1;
+}
+
+.meshContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background: url('../assets/home_bg.jpg') no-repeat center center;
+    background-size: cover;
+    opacity: 0.3;
+    overflow: hidden;
+}
+
+/* 1. HERO BANNER SECTION */
+.heroSection {
+    position: relative;
+    height: 75vh;
+    /* Taller hero */
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    /* Break out of container if any */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: var(--color-bg-surface);
+    /* Fallback */
+    overflow: hidden;
+    margin-bottom: var(--space-16);
+    /* Removed border-radius for full immersion */
+}
+
+/* Background Image with Overlay */
+.heroBackground {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.heroImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 65%;
+}
+
+.heroOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(26, 60, 52, 0.9) 0%, rgba(26, 60, 52, 0.7) 100%);
+    /* More sophisticated gradient */
+    z-index: 2;
+}
+
+.heroContent {
+    position: relative;
+    z-index: 3;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 var(--space-8);
+    height: 100%;
+}
+
+.heroTitle {
+    font-family: var(--font-family-heading);
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0;
+    color: #ffffff;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Text-only style for Home link */
+/* Text-only style for Hero links */
+.homeButton {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    /* Reduced from 600/800 */
+    font-size: 1rem;
+    transition: opacity 0.2s ease;
+    opacity: 0.85;
+    letter-spacing: 0.05em;
+    /* Normal spacing */
+    text-transform: uppercase;
+}
+
+.homeButton:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    background: none;
+    color: white;
+    transform: none;
+    box-shadow: none;
+}
+
+.heroLinks {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: var(--space-4);
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    /* Separator color */
+}
+
+.breadcrumbSeparator {
+    opacity: 0.6;
+}
+
+/* 2. WELCOME / STORY SECTION */
+.welcomeSection {
+    padding: var(--space-12) 0;
+}
+
+.welcomeGrid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    /* Give more space to text */
+    gap: var(--space-16);
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+}
+
+.welcomeImageWrapper {
+    position: relative;
+    border-radius: var(--radius-2xl);
+    /* Softer corners */
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    /* Softer shadow */
+    /* Remove forced square aspect ratio to avoid cropping portraits */
+    /* aspect-ratio: 1; */
+    height: 500px;
+    /* Fixed height for consistency */
+    background: #fff;
+}
+
+.welcomeImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Prevents cropping */
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.welcomeImageWrapper:hover .welcomeImage {
+    transform: scale(1.03);
+}
+
+.welcomeContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    align-items: flex-start;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-2);
+}
+
+.headerLine {
+    width: 40px;
+    height: 1px;
+    background-color: var(--color-accent);
+    opacity: 0.6;
+}
+
+.overline {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.heading {
+    font-family: var(--font-family-heading);
+    font-size: 2.75rem;
+    color: var(--color-text-primary);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.highlightText {
+    color: var(--color-primary);
+    /* Or a specific accent color if needed */
+}
+
+.bodyText {
+    font-size: var(--font-size-md);
+    color: var(--color-text-body);
+    line-height: 1.8;
+    margin-bottom: var(--space-4);
+    text-align: justify;
+}
+
+/* ... Keep existing section styles for Offerings, Values etc if we want to retain them 
+   Or adapt them to be simpler as per typical 'About' pages 
+*/
+
+/* STATS */
+.statsRow {
+    display: flex;
+    gap: var(--space-8);
+    margin-top: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    width: 100%;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+}
+
+.statNumber {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-2xl);
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.statLabel {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-body);
+}
+
+
+/* Common overrides */
+.iconBox {
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-bg-surface);
+    color: var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-4);
+}
+
+/* Values Grid (reusing simplistic style) */
+.valuesSection {
+    background-color: var(--color-bg-surface);
+}
+
+.valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-8);
+    text-align: center;
+}
+
+.valueCard {
+    background: white;
+    padding: var(--space-8);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    transition: transform 0.3s;
+}
+
+.valueCard:hover {
+    transform: translateY(-5px);
+}
+
+/* CAROUSEL */
+.carouselContainer {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    border-radius: 0;
+    box-shadow: var(--shadow-lg);
+    background-color: #f0f0f0;
+}
+
+.carouselSlide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.slideImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.slideOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+    padding: var(--space-8) var(--space-8) var(--space-6);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.slideTitle {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+}
+
+.slideSubtitle {
+    font-size: var(--font-size-md);
+    opacity: 0.9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .heroSection {
+        height: 50vh;
+        min-height: 350px;
+    }
+
+    .heroImg {
+        object-position: 50% 65%;
+    }
+
+    .heroTitle {
+        font-size: var(--font-size-2xl);
+    }
+
+    .welcomeGrid,
+    .valuesGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .statsRow {
+        justify-content: space-around;
+        gap: var(--space-4);
+    }
+
+    .carouselContainer {
+        aspect-ratio: 4/3;
+    }
+}
+
+/* Carousel Navigation */
+.navButton {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.3s;
+}
+
+.navButton:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.prevButton {
+    left: 20px;
+}
+
+.nextButton {
+    right: 20px;
+}
+
+@media (max-width: 768px) {
+    .navButton {
+        width: 36px;
+        height: 36px;
+    }
+
+    .prevButton {
+        left: 8px;
+    }
+
+    .nextButton {
+        right: 8px;
+    }
+}

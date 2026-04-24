@@ -1,0 +1,104 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+.optionWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.installmentsNote {
+    font-size: 0.875rem;
+    color: var(--text-secondary, #666);
+    line-height: 1.4;
+    margin-top: 0.25rem;
+    background-color: rgba(var(--primary-rgb, 34, 197, 94), 0.1);
+    /* Subtle green tint or similar */
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border-left: 3px solid var(--primary-color, #22c55e);
+}
+
+.fullPaymentNote {
+    font-size: 0.85rem;
+    color: var(--text-secondary, #888);
+    text-align: center;
+}
+
+/* Installment Confirmation Step */
+.installmentConfirmWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.installmentInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+}
+
+.amountBreakdown {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-elevated, #f5f5f5);
+    border-radius: 0.5rem;
+    color: var(--text-primary);
+}
+
+.breakdownBox {
+    background: rgba(var(--primary-rgb, 34, 197, 94), 0.05);
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(var(--primary-rgb, 34, 197, 94), 0.3);
+    text-align: center;
+}
+
+.breakdownBox p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.breakdownBox h3 {
+    color: var(--primary-color, #22c55e);
+    margin: 0.5rem 0 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.note {
+    font-size: 0.8rem;
+    color: var(--text-tertiary, #888);
+    margin: 0;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.actions>button {
+    flex: 1;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
